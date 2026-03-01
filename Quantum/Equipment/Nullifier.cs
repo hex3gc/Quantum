@@ -109,6 +109,13 @@ namespace Quantum.Equipment
             120f,
             1f
         );
+        public static ConfigItem<bool> Nullifier_Consumable = new ConfigItem<bool>
+        (
+            "Equipment: Nullifier",
+            "Equipment is consumable",
+            "Should this equipment be consumed on use?",
+            false
+        );
 
 
         public GameObject OverwritePrefabMaterials()
@@ -140,7 +147,7 @@ namespace Quantum.Equipment
                 String.Format
                 (
                     Language.currentLanguage.GetLocalizedStringByToken(descriptionToken)
-                )
+                ) + (Nullifier_Consumable.Value == true ? " Consumed on use." : "")
             );
         }
 
@@ -239,6 +246,11 @@ namespace Quantum.Equipment
                                     origin = pickupController.transform.position
                                 };
                                 EffectManager.SpawnEffect(ExplodeEffect, effectData, true);
+
+                                if (Nullifier_Consumable.Value == true)
+                                {
+                                    self.characterBody.inventory.SetEquipmentIndex(EquipmentIndex.None, true);
+                                }
 
                                 return true;
                             }

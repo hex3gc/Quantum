@@ -29,7 +29,7 @@ namespace Quantum
     {
         public const string QUANTUM_GUID = "com.Hex3.Quantum";
         public const string QUANTUM_NAME = "Quantum";
-        public const string QUANTUM_VER = "1.0.0";
+        public const string QUANTUM_VER = "1.0.1";
         public static Main Instance;
         public static ExpansionDef Expansion;
         public static AssetBundle Assets;
